@@ -27,6 +27,9 @@
     "php": ">= 8.1.0, <= 8.5.99",
     "typo3/cms-core": "^12 || ^13 || ^14"
   },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "~3.95.10"
+  },
   "suggest": {
     "causal/fal-protect": "Used to prevent direct access to protected files"
   },
@@ -45,6 +48,20 @@
       "Package": {
         "providesPackages": {}
       }
+    }
+  },
+  "scripts": {
+    "cs": [
+      "php-cs-fixer fix -v --dry-run --config .php-cs-fixer.php"
+    ],
+    "csfix": [
+      "php-cs-fixer fix -v --config .php-cs-fixer.php"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/cms-composer-installers": true,
+      "typo3/class-alias-loader": true
     }
   }
 }

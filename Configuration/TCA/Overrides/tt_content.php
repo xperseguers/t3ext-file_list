@@ -1,11 +1,12 @@
 <?php
+
 defined('TYPO3') || die();
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPlugin([
     'LLL:EXT:file_list/Resources/Private/Language/locallang_flexform.xlf:filelist_title',
     'filelist_filelist',
     'extensions-filelist-wizard',
-    'special'
+    'special',
 ], 'CType', 'file_list');
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(

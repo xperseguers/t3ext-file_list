@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -40,16 +41,16 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  */
 class FileController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 {
-    const SORT_BY_NAME = 'NAME';
-    const SORT_BY_TITLE = 'TITLE';
-    const SORT_BY_DESCRIPTION = 'DESCRIPTION';
-    const SORT_BY_DATE = 'DATE';
-    const SORT_BY_CRDATE = 'CRDATE';
-    const SORT_BY_SIZE = 'SIZE';
-    const SORT_NONE = 'NONE';
+    public const SORT_BY_NAME = 'NAME';
+    public const SORT_BY_TITLE = 'TITLE';
+    public const SORT_BY_DESCRIPTION = 'DESCRIPTION';
+    public const SORT_BY_DATE = 'DATE';
+    public const SORT_BY_CRDATE = 'CRDATE';
+    public const SORT_BY_SIZE = 'SIZE';
+    public const SORT_NONE = 'NONE';
 
-    const SORT_DIRECTION_ASC = 'ASC';
-    const SORT_DIRECTION_DESC = 'DESC';
+    public const SORT_DIRECTION_ASC = 'ASC';
+    public const SORT_DIRECTION_DESC = 'DESC';
 
     /**
      * @var FileRepository
@@ -304,12 +305,11 @@ class FileController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
      */
     protected function populateFromFolder(
         string $path,
-        array  &$files,
-        array  &$subfolders,
+        array &$files,
+        array &$subfolders,
         ?\Causal\FileList\Domain\Model\Folder &$parentFolder = null,
-        array  &$breadcrumb = []
-    ): void
-    {
+        array &$breadcrumb = []
+    ): void {
         $includeSubfolder = (bool)($this->settings['includeSubfolders'] ?? false);
         if (!$includeSubfolder) {
             // No way!

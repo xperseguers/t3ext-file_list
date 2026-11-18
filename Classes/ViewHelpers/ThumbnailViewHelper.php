@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -184,7 +185,7 @@ class ThumbnailViewHelper extends AbstractTagBasedViewHelper
             throw new Exception($e->getMessage(), 1509741914, $e);
         }
         $html = $this->tag->render();
-        if (strpos($html, ' width="0" ') !== false) {
+        if (str_contains($html, ' width="0" ')) {
             $html = '<img src="' . htmlspecialchars($this->arguments['default'] ?? '') . '" alt="" />';
         }
         return $html;
