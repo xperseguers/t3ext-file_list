@@ -15,7 +15,6 @@
 
 namespace Causal\FileList\ViewHelpers;
 
-use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Core\TypoScript\TypoScriptService;
@@ -87,21 +86,7 @@ class FileIconViewHelper extends AbstractViewHelper
         $settings = $renderingContext->getVariableProvider()->get('settings');
         if (empty($settings['fileIconRootPath'])) {
             // Maybe used in the context of another extension
-            $typo3Version = (new Typo3Version())->getMajorVersion();
-            if ($typo3Version >= 13) {
-                $frontendTypoScript = $GLOBALS['TYPO3_REQUEST']->getAttribute('frontend.typoscript');
-                $settings = $frontendTypoScript->getSetupArray()['plugin.']['tx_filelist.']['settings.'] ?? [];
-            } else {
-                if ($GLOBALS['TSFE'] ?? null instanceof TypoScriptFrontendController) {
-                    $settings = $GLOBALS['TSFE']->tmpl->setup['plugin.']['tx_filelist.']['settings.'] ?? [];
-                    $typoscriptService = GeneralUtility::makeInstance(TypoScriptService::class);
-                    $settings = $typoscriptService->convertTypoScriptArrayToPlainArray($settings);
-                    // Mimic the behavior of newer versions of TYPO3
-                    $settings['extension.']['category.'] = $settings['extension']['category'] ?? [];
-                    $settings['extension.']['remap.'] = $settings['extension']['remap'] ?? [];
-                    unset($settings['extension']);
-                }
-            }
+            $settings = static::getSettingsFromTypoScript();
             if (empty($settings['fileIconRootPath'])) {
                 return '';
             }
@@ -117,6 +102,24 @@ class FileIconViewHelper extends AbstractViewHelper
     }
 
     /**
+     * Returns the plugin settings from TypoScript, in the "plain" (Extbase) format.
+     */
+    protected static function getSettingsFromTypoScript(): array
+    {
+        $frontendTypoScript = ($GLOBALS['TYPO3_REQUEST'] ?? null)?->getAttribute('frontend.typoscript');
+        if ($frontendTypoScript !== null) {
+            $setup = $frontendTypoScript->getSetupArray();
+        } elseif (($GLOBALS['TSFE'] ?? null) instanceof TypoScriptFrontendController) {
+            // TYPO3 v12
+            $setup = $GLOBALS['TSFE']->tmpl->setup;
+        } else {
+            return [];
+        }
+        $settings = $setup['plugin.']['tx_filelist.']['settings.'] ?? [];
+        return GeneralUtility::makeInstance(TypoScriptService::class)->convertTypoScriptArrayToPlainArray($settings);
+    }
+
+    /**
      * Returns the icon which represents a file type
      *
      * @param array $settings
@@ -125,11 +128,12 @@ class FileIconViewHelper extends AbstractViewHelper
      */
     protected static function getFileTypeIcon(array $settings, string $fileName): string
     {
+        // $settings is expected in the "plain" (Extbase) format, i.e., without trailing dots
         $categories = [];
-        foreach ($settings['extension.']['category.'] ?? [] as $category => $extensions) {
-            $categories[$category] = GeneralUtility::trimExplode(',', $extensions, true);
+        foreach ($settings['extension']['category'] ?? [] as $category => $extensions) {
+            $categories[$category] = GeneralUtility::trimExplode(',', (string)$extensions, true);
         }
-        $remapExtensions = $settings['extension.']['remap.'] ?? [];
+        $remapExtensions = $settings['extension']['remap'] ?? [];
 
         // Extract the file extension
         $ext = strtolower(substr($fileName, strrpos($fileName, '.') + 1));
