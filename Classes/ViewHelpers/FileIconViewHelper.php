@@ -20,7 +20,6 @@ use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Core\TypoScript\TypoScriptService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\PathUtility;
-use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
@@ -109,8 +108,8 @@ class FileIconViewHelper extends AbstractViewHelper
         $frontendTypoScript = ($GLOBALS['TYPO3_REQUEST'] ?? null)?->getAttribute('frontend.typoscript');
         if ($frontendTypoScript !== null) {
             $setup = $frontendTypoScript->getSetupArray();
-        } elseif (($GLOBALS['TSFE'] ?? null) instanceof TypoScriptFrontendController) {
-            // TYPO3 v12
+        } elseif (is_object($GLOBALS['TSFE'] ?? null) && isset($GLOBALS['TSFE']->tmpl->setup)) {
+            // TYPO3 v12 (the TypoScriptFrontendController API no longer exists in newer versions)
             $setup = $GLOBALS['TSFE']->tmpl->setup;
         } else {
             return [];
