@@ -1,0 +1,28 @@
+includes:
+    # Baseline of pre-existing errors: new code must be clean, the backlog
+    # can be burned down over time. Analysis runs against the latest TYPO3
+    # version, hence the baseline contains code dedicated to older versions.
+    # Regenerate with:
+    #   composer stan -- --generate-baseline phpstan-baseline.neon
+    - phpstan-baseline.neon
+
+parameters:
+    phpVersion: 80100
+    level: 5
+    bootstrapFiles:
+        - Build/phpstan-bootstrap.php
+    paths:
+        - Classes/
+    excludePaths:
+        # Declares one variant of the class per TYPO3 version, the older ones are not
+        # compatible with the signatures of the latest TYPO3 version
+        - Classes/Domain/Model/Folder.php
+    treatPhpDocTypesAsCertain: false
+    # Some baseline entries only exist for a given TYPO3 version of the CI matrix
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # Optional integration, EXT:fal_protect is only suggested
+        -
+            identifier: class.notFound
+            message: '#Causal\\FalProtect\\Utility\\AccessSecurity#'
+            reportUnmatched: false

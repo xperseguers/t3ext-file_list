@@ -1,0 +1,15 @@
+@import 'EXT:file_list/Configuration/TypoScript/setup.typoscript'
+
+page = PAGE
+page.10 = EXTBASEPLUGIN
+page.10 {
+    extensionName = FileList
+    pluginName = Filelist
+    settings {
+        mode = FOLDER
+        path = file:1:/docs/
+        orderBy = NAME
+        sortDirection = ASC
+        templateLayout = Simple
+    }
+}

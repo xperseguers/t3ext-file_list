@@ -1,0 +1,67 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Collection\\CollectionInterface\:\:getItems\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Controller/FileController.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Collection\\CollectionInterface\:\:loadContents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Controller/FileController.php
+
+		-
+			message: '#^Parameter &\$parentFolder by\-ref type of method Causal\\FileList\\Controller\\FileController\:\:populateFromFolder\(\) expects Causal\\FileList\\Domain\\Model\\Folder\|null, bool\|object given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: Classes/Controller/FileController.php
+
+		-
+			message: '#^Variable \$new_array might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: Classes/Controller/FileController.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$uid$#'
+			identifier: parameter.notFound
+			count: 1
+			path: Classes/Hooks/DataHandler.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Database\\Query\\QueryBuilder\:\:execute\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: Classes/Updates/PathUpdater.php
+
+		-
+			message: '#^Method TYPO3\\CMS\\Core\\Configuration\\FlexForm\\FlexFormTools\:\:flexArray2Xml\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: Classes/Updates/PathUpdater.php
+
+		-
+			message: '#^Class TYPO3\\CMS\\Frontend\\Controller\\TypoScriptFrontendController not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/ViewHelpers/FileIconViewHelper.php
+
+		-
+			message: '#^Instanceof between null and TYPO3\\CMS\\Frontend\\Controller\\TypoScriptFrontendController will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: Classes/ViewHelpers/FileIconViewHelper.php
+
+		-
+			message: '#^Call to an undefined method Causal\\FileList\\ViewHelpers\\ThumbnailViewHelper\:\:registerTagAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: Classes/ViewHelpers/ThumbnailViewHelper.php
+
+		-
+			message: '#^Call to an undefined method Causal\\FileList\\ViewHelpers\\ThumbnailViewHelper\:\:registerUniversalTagAttributes\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/ViewHelpers/ThumbnailViewHelper.php
