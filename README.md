@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/xperseguers/t3ext-file_list/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/xperseguers/t3ext-file_list/actions/workflows/ci.yml)
 [![Latest Stable Version](https://poser.pugx.org/causal/file_list/v/stable)](https://extensions.typo3.org/extension/file_list/)
+[![License](https://img.shields.io/github/license/xperseguers/t3ext-file_list.svg?style=flat-square&label=License)](https://github.com/xperseguers/t3ext-file_list/blob/master/LICENSE)
 [![Crowdin](https://badges.crowdin.net/typo3-extension-filelist/localized.svg)](https://crowdin.com/project/typo3-extension-filelist)
 [![Total Downloads](https://poser.pugx.org/causal/file_list/d/total)](https://packagist.org/packages/causal/file_list)
 
