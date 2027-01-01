@@ -8,11 +8,9 @@ Integration with TypoScript
 This page gives you some examples which you can use for integrating
 EXT:file_list into a website.
 
-.. only:: html
-
-    .. contents::
-       :local:
-       :depth: 1
+.. contents::
+   :local:
+   :depth: 1
 
 
 Add file_list by TypoScript

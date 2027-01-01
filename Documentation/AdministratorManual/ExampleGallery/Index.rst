@@ -8,11 +8,9 @@ Image gallery (example)
 This chapter is an example on how you may extend this extension to be used as an
 image gallery.
 
-.. only:: html
-
-   .. contents::
-      :local:
-      :depth: 1
+.. contents::
+   :local:
+   :depth: 1
 
 
 .. _admin-manual-gallery-extension:

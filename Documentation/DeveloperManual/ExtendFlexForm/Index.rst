@@ -8,11 +8,9 @@ Extend FlexForm
 Following fields of the plugin configuration may be extended without overriding
 the complete FlexForm configuration.
 
-.. only:: html
-
-	.. contents::
-		:local:
-		:depth: 1
+.. contents::
+	:local:
+	:depth: 1
 
 
 .. _developer-manual-flexform-templateLayouts:

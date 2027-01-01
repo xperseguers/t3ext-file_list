@@ -14,11 +14,9 @@ plugin.tx_filelist.settings
 This table is an overview of the main keys in the plugin configuration
 ``plugin.tx_filelist.settings``:
 
-.. only:: html
-
-   .. contents::
-      :local:
-      :depth: 1
+.. contents::
+   :local:
+   :depth: 1
 
 
 Properties
@@ -34,19 +32,17 @@ Properties
    dateFormat_                                           :ref:`t3tsref:data-type-string`                                       yes                     "d.m.Y H:i"
    fileIconRootPath_                                     :ref:`t3tsref:data-type-string`                                       yes                     "EXT:file_list/Resources/Public/Icons/Files/"
    newDurationMaxSubfolders_                             :ref:`t3tsref:data-type-integer`                                      yes                     3
-   `extension.category.<name>`_                          :ref:`t3tsref:data-type-string`                                       no                      *empty*
-   `extension.remap.<extension>`_                        :ref:`t3tsref:data-type-string`                                       no                      *empty*
+   `extension.category.\<name>`_                         :ref:`t3tsref:data-type-string`                                       no                      *empty*
+   `extension.remap.\<extension>`_                       :ref:`t3tsref:data-type-string`                                       no                      *empty*
    ===================================================== ===================================================================== ======================= ==================
 
 
 Property details
 ^^^^^^^^^^^^^^^^
 
-.. only:: html
-
-   .. contents::
-       :local:
-       :depth: 1
+.. contents::
+    :local:
+    :depth: 1
 
 
 .. _ts-plugin-tx-filelist-filelist-path:

@@ -59,7 +59,7 @@ Simple list
    :class: with-border with-shadow
 
 
-.. _screenshots-simple:
+.. _screenshots-breadcrumb:
 
 Breadcrumb menu
 ^^^^^^^^^^^^^^^
